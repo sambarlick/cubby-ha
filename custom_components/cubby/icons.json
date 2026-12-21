@@ -1,0 +1,60 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "playing": {
+        "default": "mdi:gamepad-variant"
+      }
+    },
+    "button": {
+      "add_15": {
+        "default": "mdi:timer-plus"
+      },
+      "add_30": {
+        "default": "mdi:timer-plus"
+      }
+    },
+    "number": {
+      "weekday": {
+        "default": "mdi:calendar-week"
+      },
+      "weekend": {
+        "default": "mdi:calendar-weekend"
+      },
+      "learn_first": {
+        "default": "mdi:school"
+      }
+    },
+    "sensor": {
+      "time_left": {
+        "default": "mdi:timer-sand"
+      },
+      "time_used": {
+        "default": "mdi:timer"
+      },
+      "learning_time": {
+        "default": "mdi:book-open-variant"
+      },
+      "status": {
+        "default": "mdi:home-heart"
+      }
+    },
+    "switch": {
+      "pause": {
+        "default": "mdi:pause-circle"
+      }
+    },
+    "time": {
+      "start": {
+        "default": "mdi:weather-sunset-up"
+      },
+      "end": {
+        "default": "mdi:weather-night"
+      }
+    }
+  },
+  "services": {
+    "add_time": {
+      "service": "mdi:timer-plus"
+    }
+  }
+}

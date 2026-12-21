@@ -1,0 +1,14 @@
+{
+  "domain": "cubby",
+  "name": "Cubby",
+  "codeowners": [
+    "@sambarlick"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/sambarlick/cubby-ha",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/sambarlick/cubby-ha/issues",
+  "requirements": [],
+  "version": "1.1.0"
+}

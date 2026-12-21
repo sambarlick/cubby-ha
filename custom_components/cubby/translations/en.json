@@ -1,0 +1,122 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Use the HA_TOKEN value from Cubby's .env file.",
+        "data": {
+          "url": "Address",
+          "token": "Token"
+        },
+        "data_description": {
+          "url": "For example, https://cubby.example.com"
+        }
+      },
+      "reconfigure": {
+        "description": "Change the address or token.",
+        "data": {
+          "url": "Address",
+          "token": "Token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Cubby needs a new token",
+        "description": "Enter the current HA_TOKEN value from Cubby's .env file.",
+        "data": {
+          "token": "Token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Home Assistant can't reach Cubby at that address.",
+      "invalid_auth": "Cubby refused that token. Check HA_TOKEN in its .env file.",
+      "invalid_url": "Enter the full address, starting with http:// or https://.",
+      "outdated": "This Cubby server is too old. Update it, then try again."
+    },
+    "abort": {
+      "already_configured": "This Cubby server is already set up.",
+      "reauth_successful": "The new token works.",
+      "reconfigure_successful": "Cubby has been updated."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "playing": {
+        "name": "Playing"
+      }
+    },
+    "button": {
+      "add_15": {
+        "name": "Add 15 minutes"
+      },
+      "add_30": {
+        "name": "Add 30 minutes"
+      }
+    },
+    "number": {
+      "weekday": {
+        "name": "Weekday limit"
+      },
+      "weekend": {
+        "name": "Weekend limit"
+      },
+      "learn_first": {
+        "name": "Learning before games"
+      }
+    },
+    "sensor": {
+      "time_left": {
+        "name": "Time left"
+      },
+      "time_used": {
+        "name": "Time used today"
+      },
+      "learning_time": {
+        "name": "Learning today"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "open": "Open",
+          "paused": "Paused",
+          "time_up": "Time used up",
+          "closed": "Closed for the night",
+          "not_open_yet": "Not open yet"
+        }
+      }
+    },
+    "switch": {
+      "pause": {
+        "name": "Pause"
+      }
+    },
+    "time": {
+      "start": {
+        "name": "Opens"
+      },
+      "end": {
+        "name": "Closes"
+      }
+    }
+  },
+  "exceptions": {
+    "not_a_child": {
+      "message": "Choose a child's Cubby device, and check that Cubby is connected."
+    }
+  },
+  "services": {
+    "add_time": {
+      "name": "Add time",
+      "description": "Gives a child extra minutes today, even outside opening hours.",
+      "fields": {
+        "device_id": {
+          "name": "Child",
+          "description": "The children to give time to."
+        },
+        "minutes": {
+          "name": "Minutes",
+          "description": "How many minutes to add."
+        }
+      }
+    }
+  }
+}
