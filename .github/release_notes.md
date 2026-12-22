@@ -1,10 +1,9 @@
-Playing now shows the category.
+Time buttons together, and icon fixes.
 
 ## Changed
 
-- Playing now has a category attribute: Games, Make, Learning, Explore, Emby or YouTube
-- Using now is gone, as Playing now covers it. Automations that used it can use Playing now's category instead, or the Playing sensor for whether a child is on Cubby at all
+- The time buttons are now named Time: add 15 minutes, Time: add 30 minutes and Time: remove 15 minutes, so they sit together. Existing entity ids stay the same
 
 ## Fixed
 
-- Install on the Server update no longer stays on Preparing when the update can't be started
+- Waiting requests and Devices waiting show their own icons instead of the default eye

@@ -46,13 +46,13 @@
     },
     "button": {
       "add_15": {
-        "name": "Add 15 minutes"
+        "name": "Time: add 15 minutes"
       },
       "add_30": {
-        "name": "Add 30 minutes"
+        "name": "Time: add 30 minutes"
       },
       "remove_15": {
-        "name": "Remove 15 minutes"
+        "name": "Time: remove 15 minutes"
       }
     },
     "number": {

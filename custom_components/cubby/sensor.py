@@ -185,6 +185,8 @@ class CubbyWaiting(CoordinatorEntity[CubbyCoordinator], SensorEntity):
         super().__init__(coordinator)
         self._key = key
         self._attr_translation_key = key
+        # Also set here, as some Home Assistant pages showed the default eye for these two.
+        self._attr_icon = "mdi:hand-wave" if key == "requests" else "mdi:tablet-cellphone"
         self._attr_unique_id = f"{coordinator.config_entry.entry_id}_{key}"
         self._attr_device_info = server_device(coordinator)
 

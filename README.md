@@ -35,8 +35,8 @@ Each child appears as a device. Children added or removed in Cubby follow within
 | Playing | On while a game, site or video is open |
 | Pause all | Switch. Stops everything |
 | Pause games, Pause Emby, Pause YouTube | Switches. Stop one category; learning stays open |
-| Add 15 / Add 30 minutes | Today only. In play-then-break mode they also end a break |
-| Remove 15 minutes | Takes back time added by mistake. Time left never goes below 0 |
+| Time: add 15 / Time: add 30 minutes | Today only. In play-then-break mode they also end a break |
+| Time: remove 15 minutes | Takes back time added by mistake. Time left never goes below 0 |
 | Level | Little, middle or big. Sets difficulty and starting games |
 | Time limit | Daily limit, or play then a break |
 | Weekday limit, Weekend limit | Minutes, for the daily limit. 0 means no limit |
