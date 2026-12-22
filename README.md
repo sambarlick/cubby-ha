@@ -45,7 +45,8 @@ Each child appears as a device. Children added or removed in Cubby follow within
 | Can ask for more time | Switch. Lets the child ask for more time when it runs out |
 
 The server also appears as its own device, with a **Server** update entity. It shows the version
-Cubby is running and, every 3 hours, whether new images are waiting. **Install** asks Cubby's
+Cubby is running and, every hour, whether new images are waiting. Check for updates in
+Settings > Updates asks Cubby to look straight away. **Install** asks Cubby's
 updater to pull and restart them. This needs `UPDATE_TOKEN` set in Cubby's `.env`.
 
 Settings are number boxes, not sliders. Older Cubby servers get the entities they support.

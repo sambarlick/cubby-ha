@@ -91,6 +91,13 @@ class CubbyServerUpdate(CoordinatorEntity[CubbyCoordinator], UpdateEntity):
                 self._installing_since = None
         return self._installing_since is not None or bool(self._server.get("updating"))
 
+    async def async_update(self) -> None:
+        """Check for updates (Settings > Updates, or the update_entity action) asks Cubby to look now."""
+        if self._server.get("can_update"):
+            await self.coordinator.run_server("check_updates")
+        else:
+            await super().async_update()
+
     async def async_install(self, version: str | None, backup: bool, **kwargs: Any) -> None:
         """Ask Cubby's updater to pull the new images. Cubby may restart while it does."""
         self._installing_since, self._installing_from = time.monotonic(), self.installed_version

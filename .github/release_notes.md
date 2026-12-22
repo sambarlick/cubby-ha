@@ -12,5 +12,6 @@ Phone notifications with buttons.
 - Minutes that Approve and Add give, and the address View opens, are set in Configure
 - A notification clears from every phone once it's answered, in Home Assistant or in Cubby
 - A Can ask for more time switch for each child
+- Check for updates in Settings > Updates now asks the Cubby server to look for new images straight away
 
 Asking for more time needs the latest Cubby server.
