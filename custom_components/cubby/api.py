@@ -59,6 +59,10 @@ class CubbyClient:
         """Ask the server to check for, or install, a new version of itself."""
         await self._request("POST", {"action": action})
 
+    async def post(self, body: dict[str, Any]) -> None:
+        """Send any action, such as an answer to a child's request."""
+        await self._request("POST", body)
+
     async def action(self, kid_id: int, action: str, **values: int | str) -> None:
         """Run one action for one child."""
         await self._request("POST", {"id": kid_id, "action": action, **values})

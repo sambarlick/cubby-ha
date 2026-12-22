@@ -32,6 +32,10 @@ class CubbyCoordinator(DataUpdateCoordinator[dict[int, dict[str, Any]]]):
         # The server's own version and whether new images are waiting, or None on older servers.
         self.server: dict[str, Any] | None = None
         self.site = "Cubby"
+        # Things waiting for a grown-up: requests from the children, and new devices.
+        self.requests: list[dict[str, Any]] = []
+        self.waiting_devices: list[dict[str, Any]] | None = None
+        self.wrong_pins = 0
 
     async def _async_update_data(self) -> dict[int, dict[str, Any]]:
         try:
@@ -44,6 +48,9 @@ class CubbyCoordinator(DataUpdateCoordinator[dict[int, dict[str, Any]]]):
         self.features = data.get("features") or {}
         self.server = data.get("server")
         self.site = data.get("site") or "Cubby"
+        self.requests = data.get("requests") or []
+        self.waiting_devices = data.get("waiting_devices")     # None on servers too old to list them
+        self.wrong_pins = int(data.get("wrong_pins") or 0)
         self._remove_old_devices(kids)
         return kids
 
@@ -66,6 +73,16 @@ class CubbyCoordinator(DataUpdateCoordinator[dict[int, dict[str, Any]]]):
         except CubbyError as err:
             raise HomeAssistantError(str(err)) from err
         await self.async_refresh()
+
+    async def answer(self, body: dict[str, Any]) -> None:
+        """Answer a child's request or a waiting device, then refresh. Errors come back as CubbyError."""
+        try:
+            await self.client.post(body)
+        except CubbyAuthError:
+            self.config_entry.async_start_reauth(self.hass)
+            raise
+        finally:
+            await self.async_request_refresh()
 
     async def run(self, kid_id: int, action: str, **values: int | str) -> None:
         """Send an action, then refresh so the change shows straight away."""

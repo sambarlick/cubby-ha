@@ -1,9 +1,16 @@
-Update Cubby from Home Assistant.
+Phone notifications with buttons.
 
 ## New
 
-- A Server device with an update entity. It shows the version Cubby is running and when new images are waiting, with Install to update straight away
-- Install shows as in progress while Cubby restarts on its new images
+- Notifications on phones with the Home Assistant app, chosen in Configure
+- A child asks for more time: Approve, No or View
+- A child asks for a game, or has a game idea: Approve, No or View
+- A new device wants to use Cubby: Approve, Not this one or View
+- A wrong grown-up PIN on a new device: View
+- Time nearly up, while a child is playing: Add or View. Off at first
+- Each kind of notification can be turned off on its own
+- Minutes that Approve and Add give, and the address View opens, are set in Configure
+- A notification clears from every phone once it's answered, in Home Assistant or in Cubby
+- A Can ask for more time switch for each child
 
-Needs `UPDATE_TOKEN` in Cubby's `.env` and the current `compose.yaml` to install. Without them, the entity shows the version only.
-
+Asking for more time needs the latest Cubby server.

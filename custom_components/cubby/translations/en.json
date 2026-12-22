@@ -142,6 +142,9 @@
       },
       "pause_youtube": {
         "name": "Pause YouTube"
+      },
+      "ask_time": {
+        "name": "Can ask for more time"
       }
     },
     "time": {
@@ -177,6 +180,34 @@
           "description": "How many minutes to add."
         }
       }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Notifications",
+        "description": "Pick the phones that get Cubby's notifications. Each needs the Home Assistant app. Buttons on a notification answer straight from the phone.",
+        "data": {
+          "notify": "Phones",
+          "notify_time": "Asks for more time",
+          "notify_store": "Asks for a game from the Store",
+          "notify_idea": "Game ideas",
+          "notify_device": "New devices waiting to be let in",
+          "notify_wrong_pin": "Wrong grown-up PIN on a new device",
+          "notify_time_low": "Time nearly up (5 minutes left while playing)",
+          "minutes": "Minutes that Approve and Add give",
+          "view_url": "Address for View"
+        },
+        "data_description": {
+          "notify": "Leave empty for no notifications.",
+          "notify_device": "Turn off if bots on the internet keep asking to be let in.",
+          "minutes": "For asks for more time and Time nearly up.",
+          "view_url": "Where View opens Cubby's grown-ups' page. Leave empty to use the setup address. Use your outside address if you want View to work away from home."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Enter the full address, starting with http:// or https://."
     }
   }
 }

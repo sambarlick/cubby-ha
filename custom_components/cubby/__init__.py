@@ -12,6 +12,7 @@ from homeassistant.helpers import config_validation as cv, device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
 
+from .alerts import CubbyAlerts
 from .api import CubbyClient
 from .const import ATTR_MINUTES, DOMAIN, SERVICE_ADD_TIME
 from .coordinator import CubbyConfigEntry, CubbyCoordinator
@@ -69,7 +70,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: CubbyConfigEntry) -> boo
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    await CubbyAlerts(hass, entry, coordinator).async_start()
+    entry.async_on_unload(entry.add_update_listener(_options_changed))
     return True
+
+
+async def _options_changed(hass: HomeAssistant, entry: CubbyConfigEntry) -> None:
+    """Configure was saved: start again with the new notification settings."""
+    await hass.config_entries.async_reload(entry.entry_id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: CubbyConfigEntry) -> bool:

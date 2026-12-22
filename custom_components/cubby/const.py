@@ -14,3 +14,12 @@ PAUSABLE = ("games", "emby", "youtube")
 def has_category(features: dict[str, bool], category: str) -> bool:
     """Games and learning are always there; Emby and YouTube only once set up in Cubby."""
     return category in ("games", "learning") or bool(features.get(category))
+
+# Notifications, set in Configure.
+CONF_NOTIFY = "notify"              # notify actions of the Home Assistant app on phones, such as mobile_app_pixel_8
+CONF_VIEW_URL = "view_url"          # where View opens; the setup address if left empty
+CONF_MINUTES = "minutes"            # minutes that Approve or Add gives
+DEFAULT_MINUTES = 15
+NOTIFY_TYPES = ("time", "store", "idea", "device", "wrong_pin", "time_low")
+NOTIFY_DEFAULTS = {"time": True, "store": True, "idea": True, "device": True, "wrong_pin": True, "time_low": False}
+LOW_SECONDS = 5 * 60                # "Time nearly up" once this little is left

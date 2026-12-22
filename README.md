@@ -42,12 +42,35 @@ Each child appears as a device. Children added or removed in Cubby follow within
 | Play before a break, Break length | Minutes, for play then a break |
 | Opens, Closes | Opening hours. Opens has to be before Closes |
 | Learning before games | Minutes. 0 turns it off |
+| Can ask for more time | Switch. Lets the child ask for more time when it runs out |
 
 The server also appears as its own device, with a **Server** update entity. It shows the version
 Cubby is running and, every 3 hours, whether new images are waiting. **Install** asks Cubby's
 updater to pull and restart them. This needs `UPDATE_TOKEN` set in Cubby's `.env`.
 
 Settings are number boxes, not sliders. Older Cubby servers get the entities they support.
+
+## Notifications
+
+Phones with the Home Assistant app can get notifications with buttons. Set them up in
+Settings > Devices & services > Cubby > Configure.
+
+| Notification | Buttons |
+|---|---|
+| A child asks for more time | Approve, No, View |
+| A child asks for a game from the Store | Approve, No, View |
+| A child has a game idea | Approve, No, View |
+| A new device wants to use Cubby | Approve, Not this one, View |
+| Wrong grown-up PIN on a new device | View |
+| Time nearly up (off at first) | Add, View |
+
+- Each kind can be turned off on its own.
+- Buttons answer through Home Assistant, so they work away from home whenever Home Assistant does.
+- View opens Cubby's grown-ups' page. Set **Address for View** to an address the phone can reach.
+- A notification clears from every phone once it's answered, here or on Cubby's own page.
+- Approve and Add give the minutes set in Configure.
+
+Asking for more time needs a Cubby server from December 2026 or later.
 
 ## Action: `cubby.add_time`
 
