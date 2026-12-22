@@ -66,16 +66,6 @@
       "break_left": {
         "default": "mdi:cup-water"
       },
-      "using": {
-        "default": "mdi:tablet",
-        "state": {
-          "nothing": "mdi:tablet-off",
-          "games": "mdi:gamepad-variant",
-          "learning": "mdi:book-open-variant",
-          "emby": "mdi:movie-open",
-          "youtube": "mdi:youtube"
-        }
-      },
       "requests": {
         "default": "mdi:hand-wave"
       },

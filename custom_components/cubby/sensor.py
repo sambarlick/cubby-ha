@@ -9,6 +9,7 @@ from typing import Any
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorEntityDescription, SensorStateClass
 from homeassistant.const import UnitOfTime
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
@@ -26,7 +27,9 @@ STATUS = {
     "early": "not_open_yet",
     "rest": "on_a_break",
 }
-USING = ("nothing", *CATEGORIES)
+# What each kind of tile is called in Playing now's category, for people to read.
+KINDS = {"play": "Games", "make": "Make", "learn": "Learning", "explore": "Explore", "emby": "Emby", "youtube": "YouTube"}
+CATEGORY_NAMES = {"games": "Games", "learning": "Learning", "emby": "Emby", "youtube": "YouTube"}
 
 
 def _left(kid: dict[str, Any]) -> int | None:
@@ -104,27 +107,29 @@ REST_LEFT = CubbySensorDescription(
     value=lambda kid: -(-kid["rest_left"] // 60),
     **MINUTES,
 )
-def _since(kid: dict[str, Any]) -> dict[str, Any] | None:
-    now = kid.get("now")
-    if not now:
-        return None
-    return {"tile": now.get("tile"), "category": now.get("category"),
-            "since": dt_util.utc_from_timestamp(now["since"]).isoformat() if now.get("since") else None}
 
 
-# The game, lesson, film or video open now, by its own title where Cubby knows it.
+def _category_name(kid: dict[str, Any]) -> str | None:
+    now = kid.get("now") or {}
+    if now.get("kind") in KINDS:
+        return KINDS[now["kind"]]
+    return CATEGORY_NAMES.get(now.get("category") or kid.get("watching") or "")
+
+
+def _now_attrs(kid: dict[str, Any]) -> dict[str, Any]:
+    now = kid.get("now") or {}
+    since = now.get("since")
+    return {"category": _category_name(kid), "tile": now.get("tile"),
+            "since": dt_util.utc_from_timestamp(since).isoformat() if since else None}
+
+
+# The game, lesson, film or video open now, by its own title where Cubby knows it, or Nothing.
+# Older servers only say the category, so that stands in for the title there.
 PLAYING_NOW = CubbySensorDescription(
     key="now",
     translation_key="now",
-    value=lambda kid: (kid.get("now") or {}).get("title") or "Nothing",
-    attrs=_since,
-)
-USING_NOW = CubbySensorDescription(
-    key="using",
-    translation_key="using",
-    device_class=SensorDeviceClass.ENUM,
-    options=list(USING),
-    value=lambda kid: kid.get("watching") or "nothing",
+    value=lambda kid: (kid.get("now") or {}).get("title") or _category_name(kid) or "Nothing",
+    attrs=_now_attrs,
 )
 
 
@@ -138,13 +143,16 @@ async def async_setup_entry(
         descriptions = list(SENSORS)
         if "cats" in kid:
             descriptions += [_category(c) for c in CATEGORIES if has_category(coordinator.features, c)]
-            descriptions += [REST_LEFT, USING_NOW]
-        if "now" in kid:                # newer servers only
-            descriptions.append(PLAYING_NOW)
+            descriptions += [REST_LEFT, PLAYING_NOW]
         else:
             descriptions.append(_category("learning"))
         return [CubbySensor(coordinator, kid_id, d) for d in descriptions]
 
+    # Using now was folded into Playing now's category: take the old entity away.
+    registry = er.async_get(hass)
+    for old in er.async_entries_for_config_entry(registry, entry.entry_id):
+        if old.domain == "sensor" and old.unique_id.endswith("_using"):
+            registry.async_remove(old.entity_id)
     add_for_each_kid(entry, async_add_entities, build)
     coordinator = entry.runtime_data
     server = [CubbyWaiting(coordinator, "requests")]

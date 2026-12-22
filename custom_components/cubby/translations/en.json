@@ -122,16 +122,6 @@
       "break_left": {
         "name": "Break left"
       },
-      "using": {
-        "name": "Using now",
-        "state": {
-          "nothing": "Nothing",
-          "games": "Games",
-          "learning": "Learning",
-          "emby": "Emby",
-          "youtube": "YouTube"
-        }
-      },
       "requests": {
         "name": "Waiting requests"
       },
