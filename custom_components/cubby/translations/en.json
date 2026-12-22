@@ -61,6 +61,29 @@
       },
       "learn_first": {
         "name": "Learning before games"
+      },
+      "burst": {
+        "name": "Play before a break"
+      },
+      "rest": {
+        "name": "Break length"
+      }
+    },
+    "select": {
+      "level": {
+        "name": "Level",
+        "state": {
+          "little": "Little (about 4 to 5)",
+          "middle": "Middle (about 6 to 7)",
+          "big": "Big (8 and up)"
+        }
+      },
+      "limit_mode": {
+        "name": "Time limit",
+        "state": {
+          "daily": "Daily limit",
+          "play_then_break": "Play, then a break"
+        }
       }
     },
     "sensor": {
@@ -80,13 +103,45 @@
           "paused": "Paused",
           "time_up": "Time used up",
           "closed": "Closed for the night",
-          "not_open_yet": "Not open yet"
+          "not_open_yet": "Not open yet",
+          "on_a_break": "On a break"
+        }
+      },
+      "games_time": {
+        "name": "Games today"
+      },
+      "emby_time": {
+        "name": "Emby today"
+      },
+      "youtube_time": {
+        "name": "YouTube today"
+      },
+      "break_left": {
+        "name": "Break left"
+      },
+      "using": {
+        "name": "Using now",
+        "state": {
+          "nothing": "Nothing",
+          "games": "Games",
+          "learning": "Learning",
+          "emby": "Emby",
+          "youtube": "YouTube"
         }
       }
     },
     "switch": {
       "pause": {
-        "name": "Pause"
+        "name": "Pause all"
+      },
+      "pause_games": {
+        "name": "Pause games"
+      },
+      "pause_emby": {
+        "name": "Pause Emby"
+      },
+      "pause_youtube": {
+        "name": "Pause YouTube"
       }
     },
     "time": {

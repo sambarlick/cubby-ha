@@ -26,15 +26,24 @@ Each child appears as a device. Children added or removed in Cubby follow within
 
 | Entity | Notes |
 |---|---|
-| Time left | Minutes usable today. 0 when closed or used up. With no limit, counts to closing time |
-| Time used today, Learning today | Minutes |
-| Status | Open, paused, time used up, closed, not open yet |
-| Playing | On while a game or site is open |
-| Pause | Switch |
-| Add 15 / Add 30 minutes | Today only |
-| Weekday limit, Weekend limit | Minutes. 0 means no limit |
+| Time left | Minutes usable now. 0 when closed, used up or on a break. With no limit, counts to closing time |
+| Time used today | Minutes, with the last 7 days as the `history` attribute |
+| Games today, Learning today, Emby today, YouTube today | Minutes per category, each with its last 7 days as `history`. Emby and YouTube appear once they're set up in Cubby |
+| Status | Open, paused, time used up, on a break, closed, not open yet |
+| Using now | Nothing, games, learning, Emby or YouTube |
+| Break left | Minutes, in play-then-break mode |
+| Playing | On while a game, site or video is open |
+| Pause all | Switch. Stops everything |
+| Pause games, Pause Emby, Pause YouTube | Switches. Stop one category; learning stays open |
+| Add 15 / Add 30 minutes | Today only. In play-then-break mode they also end a break |
+| Level | Little, middle or big. Sets difficulty and starting games |
+| Time limit | Daily limit, or play then a break |
+| Weekday limit, Weekend limit | Minutes, for the daily limit. 0 means no limit |
+| Play before a break, Break length | Minutes, for play then a break |
 | Opens, Closes | Opening hours. Opens has to be before Closes |
 | Learning before games | Minutes. 0 turns it off |
+
+Settings are number boxes, not sliders. Older Cubby servers get the entities they support.
 
 ## Action: `cubby.add_time`
 

@@ -1,16 +1,18 @@
-First public release of the Cubby integration for Home Assistant.
+Time by category, separate pauses and a new kind of time limit.
 
-## Features
+## New
 
-- Set up from the UI with Cubby's address and token, with reconfigure and re-authentication support
-- Each child appears as a device, and children added or removed in Cubby follow automatically
-- Sensors for time left, time used today, learning today and status
-- A Playing sensor that is on while a game or site is open
-- Pause switch, plus Add 15 and Add 30 minutes buttons for today
-- Number boxes for weekday and weekend limits and for learning before games
-- Opening and closing times
-- `cubby.add_time` action for adding any number of minutes
+- Games today, Emby today and YouTube today sensors beside Learning today, each with the last 7 days as a `history` attribute. Time used today has a `history` attribute too
+- Pause games, Pause Emby and Pause YouTube switches. Learning stays open while they're on
+- Level drop-down (little, middle, big)
+- Time limit drop-down: a daily limit, or play then a break
+- Play before a break and Break length number boxes
+- Using now sensor (nothing, games, learning, Emby or YouTube) and Break left sensor
+- Status can now be On a break
 
-## Install
+## Changed
 
-Add this repository to HACS as a custom repository with the type Integration, or copy `custom_components/cubby` into your config folder.
+- The Pause switch is now called Pause all
+- Emby and YouTube entities only appear once they're set up in Cubby
+
+Needs an up-to-date Cubby server for the new entities. Older servers keep working with the entities they support.

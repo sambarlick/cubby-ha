@@ -22,6 +22,20 @@
       },
       "learn_first": {
         "default": "mdi:school"
+      },
+      "burst": {
+        "default": "mdi:timer-play"
+      },
+      "rest": {
+        "default": "mdi:timer-pause"
+      }
+    },
+    "select": {
+      "level": {
+        "default": "mdi:stairs"
+      },
+      "limit_mode": {
+        "default": "mdi:timer-cog"
       }
     },
     "sensor": {
@@ -36,11 +50,42 @@
       },
       "status": {
         "default": "mdi:home-heart"
+      },
+      "games_time": {
+        "default": "mdi:gamepad-variant"
+      },
+      "emby_time": {
+        "default": "mdi:movie-open"
+      },
+      "youtube_time": {
+        "default": "mdi:youtube"
+      },
+      "break_left": {
+        "default": "mdi:cup-water"
+      },
+      "using": {
+        "default": "mdi:tablet",
+        "state": {
+          "nothing": "mdi:tablet-off",
+          "games": "mdi:gamepad-variant",
+          "learning": "mdi:book-open-variant",
+          "emby": "mdi:movie-open",
+          "youtube": "mdi:youtube"
+        }
       }
     },
     "switch": {
       "pause": {
         "default": "mdi:pause-circle"
+      },
+      "pause_games": {
+        "default": "mdi:gamepad-variant-outline"
+      },
+      "pause_emby": {
+        "default": "mdi:movie-off"
+      },
+      "pause_youtube": {
+        "default": "mdi:youtube-tv"
       }
     },
     "time": {

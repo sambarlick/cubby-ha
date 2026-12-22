@@ -27,6 +27,8 @@ class CubbyCoordinator(DataUpdateCoordinator[dict[int, dict[str, Any]]]):
     def __init__(self, hass: HomeAssistant, entry: CubbyConfigEntry, client: CubbyClient) -> None:
         super().__init__(hass, _LOGGER, config_entry=entry, name=DOMAIN, update_interval=SCAN_INTERVAL)
         self.client = client
+        # Optional parts this Cubby server has set up, such as Emby and YouTube.
+        self.features: dict[str, bool] = {}
 
     async def _async_update_data(self) -> dict[int, dict[str, Any]]:
         try:
@@ -36,6 +38,7 @@ class CubbyCoordinator(DataUpdateCoordinator[dict[int, dict[str, Any]]]):
         except CubbyError as err:
             raise UpdateFailed(str(err)) from err
         kids = {kid["id"]: kid for kid in data["children"]}
+        self.features = data.get("features") or {}
         self._remove_old_devices(kids)
         return kids
 
