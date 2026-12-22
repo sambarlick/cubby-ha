@@ -3,9 +3,12 @@ name: Release
 on:
   workflow_dispatch:
     inputs:
+      # Each version bump sets this default to that release's title, beside release_notes.md.
+      # Keep it generic, with no version number (Home Assistant shows the version).
       title:
         description: Release title (leave out the version number)
         required: true
+        default: Phone notifications
 
 permissions:
   contents: write
