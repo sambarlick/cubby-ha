@@ -94,4 +94,10 @@ class CubbyServerUpdate(CoordinatorEntity[CubbyCoordinator], UpdateEntity):
     async def async_install(self, version: str | None, backup: bool, **kwargs: Any) -> None:
         """Ask Cubby's updater to pull the new images. Cubby may restart while it does."""
         self._installing_since, self._installing_from = time.monotonic(), self.installed_version
-        await self.coordinator.run_server("update")
+        try:
+            await self.coordinator.run_server("update")
+        except Exception:
+            # It didn't start, so don't stay on "installing".
+            self._installing_since = None
+            self.async_write_ha_state()
+            raise
