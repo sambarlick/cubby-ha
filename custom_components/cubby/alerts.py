@@ -141,7 +141,10 @@ class CubbyAlerts:
 
     async def _sync_now(self) -> None:
         want = self._wanted()
+        now = time.time()
         for tag in [t for t in self.sent if t not in want]:
+            if self.sent[tag].get("until", 0) > now:
+                continue        # an error message, left up for a while so it can be read
             await self._clear(tag)
         for tag, n in want.items():
             if tag in self.sent and self.sent[tag]["v"] == n["v"]:
@@ -186,29 +189,54 @@ class CubbyAlerts:
         _, verb, kind, item, _ = parts
         self.entry.async_create_background_task(self.hass, self._answer(verb, kind, item), "cubby answer")
 
-    async def _answer(self, verb: str, kind: str, item: str) -> None:
-        tag = self._tag(kind, item)
+    def request_kind(self, request_id: int) -> str | None:
+        """The kind of a waiting request (time, store or idea), or None if it isn't waiting."""
+        r = next((r for r in self.coordinator.requests if r.get("id") == request_id), None)
+        return REQUEST_TYPES.get(r.get("kind")) if r else None
+
+    async def answer(self, verb: str, kind: str, item: int) -> None:
+        """Answer from an action, such as a dashboard button. Clears the notification on every phone.
+
+        Errors are raised for the caller to show; nothing is sent to the phones."""
+        body = self._body(verb, kind, str(item))
+        if body is None:
+            raise CubbyError("Nothing to answer")
+        await self.coordinator.answer(body)
+        async with self._lock:
+            await self._clear(self._tag(kind, item))
+            self._save()
+
+    def _body(self, verb: str, kind: str, item: str) -> dict[str, Any] | None:
         if kind in REQUEST_TYPES:
             body: dict[str, Any] = {"action": "request", "request": int(item), "answer": "yes" if verb == "YES" else "no"}
             if kind == "time" and verb == "YES":
                 body["minutes"] = self.minutes
-        elif kind == "device":
-            body = {"action": "device", "device": int(item), "answer": "approve" if verb == "YES" else "remove"}
-        elif kind == "low" and verb == "ADD":
-            body = {"action": "bonus", "id": int(item), "minutes": self.minutes}
-        else:
+            return body
+        if kind == "device":
+            return {"action": "device", "device": int(item), "answer": "approve" if verb == "YES" else "remove"}
+        if kind == "low" and verb == "ADD":
+            return {"action": "bonus", "id": int(item), "minutes": self.minutes}
+        return None
+
+    async def _answer(self, verb: str, kind: str, item: str) -> None:
+        tag = self._tag(kind, item)
+        body = self._body(verb, kind, item)
+        if body is None:
             return
         try:
             await self.coordinator.answer(body)
         except CubbyError as err:
             # Say what went wrong in place of the old notification, such as "already answered".
             # If it's still waiting, the next check puts the buttons back so it can be tried again.
+            # It replaces the old notification on every phone, and is cleared there after 10 minutes.
             async with self._lock:
                 old = self.sent.pop(tag, None)
-                await self._notify(old["targets"] if old else self.targets, {
+                targets = old["targets"] if old else self.targets
+                await self._notify(targets, {
                     "title": "Cubby couldn't do that", "message": str(err),
                     "data": {"tag": tag, "group": "cubby", "channel": "Cubby"},
                 })
+                self.sent[tag] = {"targets": targets, "v": "error", "until": time.time() + 600}
                 self._save()
             return
         async with self._lock:

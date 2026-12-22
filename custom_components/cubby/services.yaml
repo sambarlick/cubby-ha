@@ -16,3 +16,49 @@ add_time:
           max: 240
           mode: box
           unit_of_measurement: min
+
+answer_request:
+  fields:
+    request:
+      required: true
+      example: 12
+      selector:
+        number:
+          min: 1
+          max: 1000000
+          mode: box
+    answer:
+      required: true
+      selector:
+        select:
+          translation_key: request_answer
+          options:
+            - "yes"
+            - "no"
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: cubby
+
+answer_device:
+  fields:
+    device:
+      required: true
+      example: 3
+      selector:
+        number:
+          min: 1
+          max: 1000000
+          mode: box
+    answer:
+      required: true
+      selector:
+        select:
+          translation_key: device_answer
+          options:
+            - approve
+            - not_this_one
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: cubby

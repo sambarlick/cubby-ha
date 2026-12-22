@@ -8,7 +8,7 @@ on:
       title:
         description: Release title (leave out the version number)
         required: true
-        default: Clearer names for time and break remaining
+        default: Answer requests and devices from a dashboard
 
 permissions:
   contents: write

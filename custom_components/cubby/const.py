@@ -5,6 +5,8 @@ from datetime import timedelta
 DOMAIN = "cubby"
 SCAN_INTERVAL = timedelta(seconds=30)
 SERVICE_ADD_TIME = "add_time"
+SERVICE_ANSWER_REQUEST = "answer_request"
+SERVICE_ANSWER_DEVICE = "answer_device"
 ATTR_MINUTES = "minutes"
 # Time is kept in these categories. Learning can't be paused on its own.
 CATEGORIES = ("games", "learning", "emby", "youtube")

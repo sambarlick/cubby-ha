@@ -36,6 +36,7 @@ class CubbyCoordinator(DataUpdateCoordinator[dict[int, dict[str, Any]]]):
         self.requests: list[dict[str, Any]] = []
         self.waiting_devices: list[dict[str, Any]] | None = None
         self.wrong_pins = 0
+        self.alerts: Any = None         # CubbyAlerts, set once the entry is set up
 
     async def _async_update_data(self) -> dict[int, dict[str, Any]]:
         try:

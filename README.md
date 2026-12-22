@@ -73,10 +73,29 @@ Settings > Devices & services > Cubby > Configure.
 - Each kind can be turned off on its own.
 - Buttons answer through Home Assistant, so they work away from home whenever Home Assistant does.
 - View opens Cubby's grown-ups' page. Set **Address for View** to an address the phone can reach.
-- A notification clears from every phone once it's answered, here or on Cubby's own page.
+- A notification clears from every phone once it's answered: by a button, an action, or on Cubby's own page (within 30 seconds).
 - Approve and Add give the minutes set in Configure.
 
 Asking for more time needs a Cubby server from December 2026 or later.
+
+## Actions: `cubby.answer_request` and `cubby.answer_device`
+
+Answer what's waiting from a dashboard or an automation. Ids come from the `items` attribute
+of Waiting requests and Devices waiting. The notification clears on every phone.
+
+```yaml
+action: cubby.answer_request
+data:
+  request: 12
+  answer: "yes"        # or "no"
+```
+
+```yaml
+action: cubby.answer_device
+data:
+  device: 3
+  answer: approve      # or not_this_one
+```
 
 ## Action: `cubby.add_time`
 

@@ -108,6 +108,12 @@
   "services": {
     "add_time": {
       "service": "mdi:timer-plus"
+    },
+    "answer_request": {
+      "service": "mdi:hand-wave"
+    },
+    "answer_device": {
+      "service": "mdi:tablet-cellphone"
     }
   }
 }

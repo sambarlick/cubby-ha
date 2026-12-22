@@ -7,14 +7,14 @@ import voluptuous as vol
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import ATTR_DEVICE_ID, CONF_TOKEN, CONF_URL, Platform
 from homeassistant.core import HomeAssistant, ServiceCall
-from homeassistant.exceptions import ServiceValidationError
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import config_validation as cv, device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
 
 from .alerts import CubbyAlerts
-from .api import CubbyClient
-from .const import ATTR_MINUTES, DOMAIN, SERVICE_ADD_TIME
+from .api import CubbyClient, CubbyError
+from .const import ATTR_MINUTES, DOMAIN, SERVICE_ADD_TIME, SERVICE_ANSWER_DEVICE, SERVICE_ANSWER_REQUEST
 from .coordinator import CubbyConfigEntry, CubbyCoordinator
 
 PLATFORMS = [
@@ -60,6 +60,41 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             await coordinator.run(kid_id, "bonus", minutes=call.data[ATTR_MINUTES])
 
     hass.services.async_register(DOMAIN, SERVICE_ADD_TIME, add_time, schema=ADD_TIME_SCHEMA)
+
+    def server(call: ServiceCall) -> CubbyCoordinator:
+        """The Cubby server to answer on: the one named, or the only one."""
+        loaded = [e for e in hass.config_entries.async_entries(DOMAIN) if e.state is ConfigEntryState.LOADED]
+        wanted = call.data.get("config_entry_id")
+        if wanted:
+            loaded = [e for e in loaded if e.entry_id == wanted]
+        if len(loaded) != 1:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="which_server")
+        return loaded[0].runtime_data
+
+    async def answer(coordinator: CubbyCoordinator, verb: str, kind: str, item: int) -> None:
+        try:
+            await coordinator.alerts.answer(verb, kind, item)
+        except CubbyError as err:
+            raise HomeAssistantError(str(err)) from err
+
+    async def answer_request(call: ServiceCall) -> None:
+        coordinator = server(call)
+        kind = coordinator.alerts.request_kind(call.data["request"])
+        if not kind:
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="not_waiting")
+        await answer(coordinator, "YES" if call.data["answer"] == "yes" else "NO", kind, call.data["request"])
+
+    async def answer_device(call: ServiceCall) -> None:
+        coordinator = server(call)
+        if not any(d.get("id") == call.data["device"] for d in coordinator.waiting_devices or []):
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="not_waiting")
+        await answer(coordinator, "YES" if call.data["answer"] == "approve" else "NO", "device", call.data["device"])
+
+    entry_field = {vol.Optional("config_entry_id"): cv.string}
+    hass.services.async_register(DOMAIN, SERVICE_ANSWER_REQUEST, answer_request, schema=vol.Schema({
+        vol.Required("request"): vol.Coerce(int), vol.Required("answer"): vol.In(("yes", "no")), **entry_field}))
+    hass.services.async_register(DOMAIN, SERVICE_ANSWER_DEVICE, answer_device, schema=vol.Schema({
+        vol.Required("device"): vol.Coerce(int), vol.Required("answer"): vol.In(("approve", "not_this_one")), **entry_field}))
     return True
 
 
@@ -70,7 +105,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: CubbyConfigEntry) -> boo
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
-    await CubbyAlerts(hass, entry, coordinator).async_start()
+    coordinator.alerts = CubbyAlerts(hass, entry, coordinator)
+    await coordinator.alerts.async_start()
     entry.async_on_unload(entry.add_update_listener(_options_changed))
     return True
 

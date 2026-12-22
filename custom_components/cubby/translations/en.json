@@ -166,6 +166,12 @@
   "exceptions": {
     "not_a_child": {
       "message": "Choose a child's Cubby device, and check that Cubby is connected."
+    },
+    "which_server": {
+      "message": "Choose which Cubby server to answer on."
+    },
+    "not_waiting": {
+      "message": "That isn't waiting any more. It may have been answered already."
     }
   },
   "services": {
@@ -180,6 +186,42 @@
         "minutes": {
           "name": "Minutes",
           "description": "How many minutes to add."
+        }
+      }
+    },
+    "answer_request": {
+      "name": "Answer a request",
+      "description": "Says yes or no to something a child asked for, such as more time or a game. The notification clears on every phone.",
+      "fields": {
+        "request": {
+          "name": "Request",
+          "description": "The id from the Waiting requests sensor's items."
+        },
+        "answer": {
+          "name": "Answer",
+          "description": "Yes or no. Yes to more time gives the minutes set in Configure."
+        },
+        "config_entry_id": {
+          "name": "Cubby server",
+          "description": "Only needed with more than one Cubby server."
+        }
+      }
+    },
+    "answer_device": {
+      "name": "Answer a device",
+      "description": "Lets a waiting device into Cubby, or turns it away. The notification clears on every phone.",
+      "fields": {
+        "device": {
+          "name": "Device",
+          "description": "The id from the Devices waiting sensor's items."
+        },
+        "answer": {
+          "name": "Answer",
+          "description": "Approve, or Not this one."
+        },
+        "config_entry_id": {
+          "name": "Cubby server",
+          "description": "Only needed with more than one Cubby server."
         }
       }
     }
@@ -210,6 +252,20 @@
     },
     "error": {
       "invalid_url": "Enter the full address, starting with http:// or https://."
+    }
+  },
+  "selector": {
+    "request_answer": {
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    "device_answer": {
+      "options": {
+        "approve": "Approve",
+        "not_this_one": "Not this one"
+      }
     }
   }
 }
