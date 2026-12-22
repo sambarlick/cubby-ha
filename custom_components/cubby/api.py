@@ -55,6 +55,10 @@ class CubbyClient:
             raise CubbyOutdatedError("Cubby needs updating")
         return data
 
+    async def server_action(self, action: str) -> None:
+        """Ask the server to check for, or install, a new version of itself."""
+        await self._request("POST", {"action": action})
+
     async def action(self, kid_id: int, action: str, **values: int | str) -> None:
         """Run one action for one child."""
         await self._request("POST", {"id": kid_id, "action": action, **values})

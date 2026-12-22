@@ -43,6 +43,10 @@ Each child appears as a device. Children added or removed in Cubby follow within
 | Opens, Closes | Opening hours. Opens has to be before Closes |
 | Learning before games | Minutes. 0 turns it off |
 
+The server also appears as its own device, with a **Server** update entity. It shows the version
+Cubby is running and, every 3 hours, whether new images are waiting. **Install** asks Cubby's
+updater to pull and restart them. This needs `UPDATE_TOKEN` set in Cubby's `.env`.
+
 Settings are number boxes, not sliders. Older Cubby servers get the entities they support.
 
 ## Action: `cubby.add_time`

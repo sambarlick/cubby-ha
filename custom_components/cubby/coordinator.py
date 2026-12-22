@@ -29,6 +29,9 @@ class CubbyCoordinator(DataUpdateCoordinator[dict[int, dict[str, Any]]]):
         self.client = client
         # Optional parts this Cubby server has set up, such as Emby and YouTube.
         self.features: dict[str, bool] = {}
+        # The server's own version and whether new images are waiting, or None on older servers.
+        self.server: dict[str, Any] | None = None
+        self.site = "Cubby"
 
     async def _async_update_data(self) -> dict[int, dict[str, Any]]:
         try:
@@ -39,6 +42,8 @@ class CubbyCoordinator(DataUpdateCoordinator[dict[int, dict[str, Any]]]):
             raise UpdateFailed(str(err)) from err
         kids = {kid["id"]: kid for kid in data["children"]}
         self.features = data.get("features") or {}
+        self.server = data.get("server")
+        self.site = data.get("site") or "Cubby"
         self._remove_old_devices(kids)
         return kids
 
@@ -46,9 +51,21 @@ class CubbyCoordinator(DataUpdateCoordinator[dict[int, dict[str, Any]]]):
         """Drop devices for children who were removed in Cubby."""
         registry = dr.async_get(self.hass)
         current = {(DOMAIN, f"{self.config_entry.entry_id}_{kid_id}") for kid_id in kids}
+        current.add((DOMAIN, self.config_entry.entry_id))      # the server itself
         for device in dr.async_entries_for_config_entry(registry, self.config_entry.entry_id):
             if not device.identifiers & current:
                 registry.async_remove_device(device.id)
+
+    async def run_server(self, action: str) -> None:
+        """Send a server action, such as installing an update."""
+        try:
+            await self.client.server_action(action)
+        except CubbyAuthError as err:
+            self.config_entry.async_start_reauth(self.hass)
+            raise HomeAssistantError(str(err)) from err
+        except CubbyError as err:
+            raise HomeAssistantError(str(err)) from err
+        await self.async_refresh()
 
     async def run(self, kid_id: int, action: str, **values: int | str) -> None:
         """Send an action, then refresh so the change shows straight away."""

@@ -151,6 +151,11 @@
       "end": {
         "name": "Closes"
       }
+    },
+    "update": {
+      "server": {
+        "name": "Server"
+      }
     }
   },
   "exceptions": {
