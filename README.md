@@ -26,12 +26,12 @@ Each child appears as a device. Children added or removed in Cubby follow within
 
 | Entity | Notes |
 |---|---|
-| Time left | Minutes usable now. 0 when closed, used up or on a break. With no limit, counts to closing time |
+| Time remaining | Minutes usable now. 0 when closed, used up or on a break. With no limit, counts to closing time |
 | Time used today | Minutes, with the last 7 days as the `history` attribute |
 | Games today, Learning today, Emby today, YouTube today | Minutes per category, each with its last 7 days as `history`. Emby and YouTube appear once they're set up in Cubby |
 | Status | Open, paused, time used up, on a break, closed, not open yet |
 | Playing now | The game, lesson, film or video open now, or Nothing. Attributes: `category` (Games, Make, Learning, Explore, Emby or YouTube), `tile`, `since` |
-| Break left | Minutes, in play-then-break mode |
+| Break remaining | Minutes, in play-then-break mode |
 | Playing | On while a game, site or video is open |
 | Pause all | Switch. Stops everything |
 | Pause games, Pause Emby, Pause YouTube | Switches. Stop one category; learning stays open |

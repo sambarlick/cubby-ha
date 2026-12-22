@@ -91,7 +91,7 @@
     },
     "sensor": {
       "time_left": {
-        "name": "Time left"
+        "name": "Time remaining"
       },
       "time_used": {
         "name": "Time used today"
@@ -120,7 +120,7 @@
         "name": "YouTube today"
       },
       "break_left": {
-        "name": "Break left"
+        "name": "Break remaining"
       },
       "requests": {
         "name": "Waiting requests"
