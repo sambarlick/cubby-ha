@@ -15,6 +15,18 @@ from .const import DOMAIN
 from .coordinator import CubbyConfigEntry, CubbyCoordinator
 
 
+def server_device(coordinator: CubbyCoordinator) -> DeviceInfo:
+    """The Cubby server itself, as one device beside the children."""
+    entry = coordinator.config_entry
+    return DeviceInfo(
+        identifiers={(DOMAIN, entry.entry_id)},
+        name=coordinator.site,
+        manufacturer="Cubby",
+        model="Server",
+        configuration_url=f"{entry.data['url']}/parent",
+    )
+
+
 class CubbyEntity(CoordinatorEntity[CubbyCoordinator]):
     """One entity belonging to one child."""
 

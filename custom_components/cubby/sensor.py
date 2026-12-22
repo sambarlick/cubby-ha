@@ -10,10 +10,11 @@ from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, Sen
 from homeassistant.const import UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import CATEGORIES, has_category
 from .coordinator import CubbyConfigEntry, CubbyCoordinator
-from .entity import CubbyEntity, add_for_each_kid
+from .entity import CubbyEntity, add_for_each_kid, server_device
 
 PARALLEL_UPDATES = 0
 STATUS = {
@@ -127,6 +128,11 @@ async def async_setup_entry(
         return [CubbySensor(coordinator, kid_id, d) for d in descriptions]
 
     add_for_each_kid(entry, async_add_entities, build)
+    coordinator = entry.runtime_data
+    server = [CubbyWaiting(coordinator, "requests")]
+    if coordinator.waiting_devices is not None:        # older servers don't list them
+        server.append(CubbyWaiting(coordinator, "devices_waiting"))
+    async_add_entities(server)
 
 
 class CubbySensor(CubbyEntity, SensorEntity):
@@ -141,3 +147,35 @@ class CubbySensor(CubbyEntity, SensorEntity):
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
         return self.entity_description.attrs(self.kid)
+
+
+class CubbyWaiting(CoordinatorEntity[CubbyCoordinator], SensorEntity):
+    """On the server device: how many things wait for a grown-up, with the list as an attribute."""
+
+    _attr_has_entity_name = True
+    _attr_state_class = SensorStateClass.MEASUREMENT
+
+    def __init__(self, coordinator: CubbyCoordinator, key: str) -> None:
+        super().__init__(coordinator)
+        self._key = key
+        self._attr_translation_key = key
+        self._attr_unique_id = f"{coordinator.config_entry.entry_id}_{key}"
+        self._attr_device_info = server_device(coordinator)
+
+    @property
+    def _items(self) -> list[dict[str, Any]]:
+        if self._key == "requests":
+            return self.coordinator.requests
+        return self.coordinator.waiting_devices or []
+
+    @property
+    def native_value(self) -> int:
+        return len(self._items)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        if self._key == "requests":
+            return {"items": [{"id": r.get("id"), "child": r.get("name"), "kind": r.get("kind"),
+                               "title": r.get("title"), "about": r.get("about")} for r in self._items]}
+        return {"items": [{"id": d.get("id"), "code": d.get("code"), "kind": d.get("kind"),
+                           "where": d.get("where")} for d in self._items]}

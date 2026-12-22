@@ -36,6 +36,7 @@ Each child appears as a device. Children added or removed in Cubby follow within
 | Pause all | Switch. Stops everything |
 | Pause games, Pause Emby, Pause YouTube | Switches. Stop one category; learning stays open |
 | Add 15 / Add 30 minutes | Today only. In play-then-break mode they also end a break |
+| Remove 15 minutes | Takes back time added by mistake. Time left never goes below 0 |
 | Level | Little, middle or big. Sets difficulty and starting games |
 | Time limit | Daily limit, or play then a break |
 | Weekday limit, Weekend limit | Minutes, for the daily limit. 0 means no limit |
@@ -48,6 +49,10 @@ The server also appears as its own device, with a **Server** update entity. It s
 Cubby is running and, every hour, whether new images are waiting. Check for updates in
 Settings > Updates asks Cubby to look straight away. **Install** asks Cubby's
 updater to pull and restart them. This needs `UPDATE_TOKEN` set in Cubby's `.env`.
+
+The server device also has **Waiting requests** (asks for more time, games and game ideas) and
+**Devices waiting** (new devices waiting to be let in). Each counts what's waiting, with the list in
+its `items` attribute.
 
 Settings are number boxes, not sliders. Older Cubby servers get the entities they support.
 

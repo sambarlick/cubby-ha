@@ -50,6 +50,9 @@
       },
       "add_30": {
         "name": "Add 30 minutes"
+      },
+      "remove_15": {
+        "name": "Remove 15 minutes"
       }
     },
     "number": {
@@ -128,6 +131,12 @@
           "emby": "Emby",
           "youtube": "YouTube"
         }
+      },
+      "requests": {
+        "name": "Waiting requests"
+      },
+      "devices_waiting": {
+        "name": "Devices waiting"
       }
     },
     "switch": {

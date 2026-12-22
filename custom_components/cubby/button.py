@@ -16,13 +16,15 @@ PARALLEL_UPDATES = 1
 
 @dataclass(frozen=True, kw_only=True)
 class CubbyButtonDescription(ButtonEntityDescription):
-    """A fixed amount of extra time."""
+    """A fixed amount of time to add, or to take back when negative."""
 
     minutes: int
 
 
-BUTTONS = tuple(
-    CubbyButtonDescription(key=f"add_{n}", translation_key=f"add_{n}", minutes=n) for n in (15, 30)
+BUTTONS = (
+    *(CubbyButtonDescription(key=f"add_{n}", translation_key=f"add_{n}", minutes=n) for n in (15, 30)),
+    # Takes back time added by mistake, as the grown-ups' page does. Time left never goes below 0.
+    CubbyButtonDescription(key="remove_15", translation_key="remove_15", minutes=-15),
 )
 
 
@@ -34,9 +36,10 @@ async def async_setup_entry(
 
 
 class CubbyAddTime(CubbyEntity, ButtonEntity):
-    """Adds time for today only."""
+    """Adds or takes time, for today only."""
 
     entity_description: CubbyButtonDescription
 
     async def async_press(self) -> None:
-        await self.coordinator.run(self.kid_id, "bonus", minutes=self.entity_description.minutes)
+        n = self.entity_description.minutes
+        await self.coordinator.run(self.kid_id, "bonus" if n > 0 else "take", minutes=abs(n))

@@ -7,12 +7,11 @@ from typing import Any
 
 from homeassistant.components.update import UpdateDeviceClass, UpdateEntity, UpdateEntityFeature
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
 from .coordinator import CubbyConfigEntry, CubbyCoordinator
+from .entity import server_device
 
 PARALLEL_UPDATES = 1
 # How long to show "installing" while Cubby restarts on its new images.
@@ -39,13 +38,7 @@ class CubbyServerUpdate(CoordinatorEntity[CubbyCoordinator], UpdateEntity):
         super().__init__(coordinator)
         entry = coordinator.config_entry
         self._attr_unique_id = f"{entry.entry_id}_server_update"
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, entry.entry_id)},
-            name=coordinator.site,
-            manufacturer="Cubby",
-            model="Server",
-            configuration_url=f"{entry.data['url']}/parent",
-        )
+        self._attr_device_info = server_device(coordinator)
         self._installing_since: float | None = None
         self._installing_from: str | None = None
 
