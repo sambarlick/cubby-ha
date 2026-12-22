@@ -41,7 +41,7 @@ Each child appears as a device. Children added or removed in Cubby follow within
 | Time limit | Daily limit, or play then a break |
 | Weekday limit, Weekend limit | Minutes, for the daily limit. 0 means no limit |
 | Play before a break, Break length | Minutes, for play then a break |
-| Opens, Closes | Opening hours. Opens has to be before Closes |
+| Time: start, Time: end | Opening hours. Start has to be before end |
 | Learning before games | Minutes. 0 turns it off |
 | Can ask for more time | Switch. Lets the child ask for more time when it runs out |
 
