@@ -31,6 +31,7 @@ Each child appears as a device. Children added or removed in Cubby follow within
 | Games today, Learning today, Emby today, YouTube today | Minutes per category, each with its last 7 days as `history`. Emby and YouTube appear once they're set up in Cubby |
 | Status | Open, paused, time used up, on a break, closed, not open yet |
 | Using now | Nothing, games, learning, Emby or YouTube |
+| Playing now | The game, lesson, film or video open now, or Nothing. Attributes: `tile`, `category`, `since` |
 | Break left | Minutes, in play-then-break mode |
 | Playing | On while a game, site or video is open |
 | Pause all | Switch. Stops everything |

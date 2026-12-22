@@ -137,6 +137,9 @@
       },
       "devices_waiting": {
         "name": "Devices waiting"
+      },
+      "now": {
+        "name": "Playing now"
       }
     },
     "switch": {

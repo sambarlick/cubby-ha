@@ -11,6 +11,7 @@ from homeassistant.const import UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.util import dt as dt_util
 
 from .const import CATEGORIES, has_category
 from .coordinator import CubbyConfigEntry, CubbyCoordinator
@@ -103,6 +104,21 @@ REST_LEFT = CubbySensorDescription(
     value=lambda kid: -(-kid["rest_left"] // 60),
     **MINUTES,
 )
+def _since(kid: dict[str, Any]) -> dict[str, Any] | None:
+    now = kid.get("now")
+    if not now:
+        return None
+    return {"tile": now.get("tile"), "category": now.get("category"),
+            "since": dt_util.utc_from_timestamp(now["since"]).isoformat() if now.get("since") else None}
+
+
+# The game, lesson, film or video open now, by its own title where Cubby knows it.
+PLAYING_NOW = CubbySensorDescription(
+    key="now",
+    translation_key="now",
+    value=lambda kid: (kid.get("now") or {}).get("title") or "Nothing",
+    attrs=_since,
+)
 USING_NOW = CubbySensorDescription(
     key="using",
     translation_key="using",
@@ -123,6 +139,8 @@ async def async_setup_entry(
         if "cats" in kid:
             descriptions += [_category(c) for c in CATEGORIES if has_category(coordinator.features, c)]
             descriptions += [REST_LEFT, USING_NOW]
+        if "now" in kid:                # newer servers only
+            descriptions.append(PLAYING_NOW)
         else:
             descriptions.append(_category("learning"))
         return [CubbySensor(coordinator, kid_id, d) for d in descriptions]

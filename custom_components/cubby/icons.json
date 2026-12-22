@@ -11,6 +11,9 @@
       },
       "add_30": {
         "default": "mdi:timer-plus"
+      },
+      "remove_15": {
+        "default": "mdi:timer-minus"
       }
     },
     "number": {
@@ -72,6 +75,15 @@
           "emby": "mdi:movie-open",
           "youtube": "mdi:youtube"
         }
+      },
+      "requests": {
+        "default": "mdi:hand-wave"
+      },
+      "devices_waiting": {
+        "default": "mdi:tablet-cellphone"
+      },
+      "now": {
+        "default": "mdi:play-circle-outline"
       }
     },
     "switch": {
@@ -86,6 +98,12 @@
       },
       "pause_youtube": {
         "default": "mdi:youtube-tv"
+      },
+      "ask_time": {
+        "default": "mdi:timer-plus-outline",
+        "state": {
+          "off": "mdi:timer-off-outline"
+        }
       }
     },
     "time": {
