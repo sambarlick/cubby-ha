@@ -6,7 +6,6 @@ on:
       title:
         description: Release title (leave out the version number)
         required: true
-        default: First release
 
 permissions:
   contents: write
