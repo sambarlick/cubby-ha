@@ -68,13 +68,16 @@ class CubbyAlerts:
     def _action(self, verb: str, kind: str, item: int | str) -> str:
         return f"CUBBY_{verb}_{kind}_{item}_{self.entry.entry_id}"
 
-    def _buttons(self, kind: str, item: int | str, yes: str | None, no: str | None, verb: str = "YES") -> list[dict]:
+    def _buttons(self, kind: str, item: int | str, yes: str | None, no: str | None, verb: str = "YES",
+                 link: tuple[str, str] | None = None) -> list[dict]:
+        """Yes and No buttons, then View, or another page to open in View's place (title, address)."""
         out = []
         if yes:
             out.append({"action": self._action(verb, kind, item), "title": yes})
         if no:
             out.append({"action": self._action("NO", kind, item), "title": no})
-        out.append({"action": "URI", "title": "View", "uri": self.view})
+        title, uri = link or ("View", self.view)
+        out.append({"action": "URI", "title": title, "uri": uri})
         return out
 
     def _wanted(self) -> dict[str, dict[str, Any]]:
@@ -87,6 +90,7 @@ class CubbyAlerts:
                 continue
             who = f"{r.get('avatar') or ''} {r.get('name') or 'A child'}".strip()
             about = str(r.get("about") or "")
+            link = None
             if kind == "time":
                 title, msg, yes = f"{who} asked for more time", f"{about} Approve adds {self.minutes} minutes.", "Approve"
             elif kind == "store":
@@ -94,11 +98,14 @@ class CubbyAlerts:
             elif kind == "show":
                 # Add puts the channel Cubby found on YouTube in Cubby. With none found, View to paste one.
                 title, msg = f"{who} asked for a show", f"{r.get('title')}. {about}"
-                yes = "Add channel" if r.get("channel") else None
+                ch = r.get("channel") or {}
+                yes = "Add channel" if ch else None
+                if str(ch.get("url", "")).startswith("https://www.youtube.com/channel/"):
+                    link = ("See channel", ch["url"])     # check it's the right one before Add
             else:
                 title, msg, yes = f"{who} has a game idea", about or str(r.get("title") or ""), "Approve"
             want[self._tag(kind, r["id"])] = {
-                "v": "1", "title": title, "message": msg[:300], "actions": self._buttons(kind, r["id"], yes, "No")
+                "v": "1", "title": title, "message": msg[:300], "actions": self._buttons(kind, r["id"], yes, "No", link=link)
             }
         if enabled(opts, "device"):
             for d in c.waiting_devices or []:
