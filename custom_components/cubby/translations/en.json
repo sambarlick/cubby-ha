@@ -236,6 +236,7 @@
           "notify_time": "Asks for more time",
           "notify_store": "Asks for a game from the Store",
           "notify_idea": "Game ideas",
+          "notify_show": "Asks for a show on YouTube",
           "notify_device": "New devices waiting to be let in",
           "notify_wrong_pin": "Wrong grown-up PIN on a new device",
           "notify_time_low": "Time nearly up (5 minutes left while playing)",

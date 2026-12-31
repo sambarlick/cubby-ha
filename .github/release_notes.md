@@ -1,11 +1,8 @@
-Answer requests and devices from a dashboard.
+Notifications when a child asks for a show on YouTube.
 
 ## New
 
-- Answer a request action (`cubby.answer_request`): yes or no to a child's request, by its id from the Waiting requests sensor
-- Answer a device action (`cubby.answer_device`): Approve or Not this one for a waiting device, by its id from the Devices waiting sensor
+- A notification when a child asks for a favourite show on YouTube. If Cubby found a channel for it, Add channel adds that channel to Cubby; otherwise View opens the grown-ups' page to paste one
+- A setting in Configure to turn these notifications off ("Asks for a show on YouTube")
 
-## Changed
-
-- However something is answered (a notification button, these actions, or Cubby's own grown-ups' page), its notification clears on every phone it went to
-- When an answer fails, the message about it now also clears from every phone after 10 minutes
+Needs a Cubby server with favourite shows.

@@ -24,7 +24,7 @@ from .coordinator import CubbyConfigEntry, CubbyCoordinator
 _LOGGER = logging.getLogger(__name__)
 EVENT = "mobile_app_notification_action"
 # Kinds of request from a child, and the setting that turns their notification on.
-REQUEST_TYPES = {"time": "time", "store": "store", "idea": "idea"}
+REQUEST_TYPES = {"time": "time", "store": "store", "idea": "idea", "show": "show"}
 
 
 def enabled(options: dict[str, Any], kind: str) -> bool:
@@ -91,6 +91,10 @@ class CubbyAlerts:
                 title, msg, yes = f"{who} asked for more time", f"{about} Approve adds {self.minutes} minutes.", "Approve"
             elif kind == "store":
                 title, msg, yes = f"{who} asked for a game", f"{r.get('title')}. {about}", "Approve"
+            elif kind == "show":
+                # Add puts the channel Cubby found on YouTube in Cubby. With none found, View to paste one.
+                title, msg = f"{who} asked for a show", f"{r.get('title')}. {about}"
+                yes = "Add channel" if r.get("channel") else None
             else:
                 title, msg, yes = f"{who} has a game idea", about or str(r.get("title") or ""), "Approve"
             want[self._tag(kind, r["id"])] = {
@@ -190,7 +194,7 @@ class CubbyAlerts:
         self.entry.async_create_background_task(self.hass, self._answer(verb, kind, item), "cubby answer")
 
     def request_kind(self, request_id: int) -> str | None:
-        """The kind of a waiting request (time, store or idea), or None if it isn't waiting."""
+        """The kind of a waiting request (time, store, idea or show), or None if it isn't waiting."""
         r = next((r for r in self.coordinator.requests if r.get("id") == request_id), None)
         return REQUEST_TYPES.get(r.get("kind")) if r else None
 
