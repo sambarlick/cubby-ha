@@ -4,9 +4,9 @@ Parental controls for a self-hosted Cubby server.
 
 ## Install
 
-### With HACS
+### With Marketplace
 
-1. In HACS, open the menu and choose Custom repositories.
+1. In Marketplace, open the menu and choose Custom repositories.
 2. Add `https://github.com/sambarlick/cubby-ha` with the type Integration.
 3. Download Cubby, then restart Home Assistant.
 
