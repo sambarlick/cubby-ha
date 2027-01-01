@@ -100,12 +100,16 @@ class CubbyAlerts:
                 title, msg = f"{who} asked for a show", f"{r.get('title')}. {about}"
                 ch = r.get("channel") or {}
                 yes = "Add channel" if ch else None
+                if r.get("scryer"):
+                    yes = "Get it"      # not in Emby: yes also sends Scryer's match to Scryer
                 if str(ch.get("url", "")).startswith("https://www.youtube.com/channel/"):
                     link = ("See channel", ch["url"])     # check it's the right one before Add
             else:
                 title, msg, yes = f"{who} has a game idea", about or str(r.get("title") or ""), "Approve"
             want[self._tag(kind, r["id"])] = {
-                "v": "1", "title": title, "message": msg[:300], "actions": self._buttons(kind, r["id"], yes, "No", link=link)
+                # A new v sends it again, such as when Cubby's page picks Scryer's next match.
+                "v": "1" + str((r.get("scryer") or {}).get("name") or ""), "title": title, "message": msg[:300],
+                "actions": self._buttons(kind, r["id"], yes, "No", link=link)
             }
         if enabled(opts, "device"):
             for d in c.waiting_devices or []:
@@ -222,6 +226,10 @@ class CubbyAlerts:
             body: dict[str, Any] = {"action": "request", "request": int(item), "answer": "yes" if verb == "YES" else "no"}
             if kind == "time" and verb == "YES":
                 body["minutes"] = self.minutes
+            if kind == "show" and verb == "YES":
+                r = next((r for r in self.coordinator.requests if r.get("id") == int(item)), None)
+                if r and r.get("scryer"):
+                    body["scryer"] = True
             return body
         if kind == "device":
             return {"action": "device", "device": int(item), "answer": "approve" if verb == "YES" else "remove"}
