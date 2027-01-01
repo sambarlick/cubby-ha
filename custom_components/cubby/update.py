@@ -55,7 +55,8 @@ class CubbyServerUpdate(CoordinatorEntity[CubbyCoordinator], UpdateEntity):
         if not self._server.get("can_update"):
             return UpdateEntityFeature(0)
         # PROGRESS lets the card show "installing" while Cubby restarts on its new images.
-        return UpdateEntityFeature.INSTALL | UpdateEntityFeature.PROGRESS
+        # RELEASE_NOTES lists what's new, from the list the newest server image carries.
+        return UpdateEntityFeature.INSTALL | UpdateEntityFeature.PROGRESS | UpdateEntityFeature.RELEASE_NOTES
 
     @property
     def installed_version(self) -> str | None:
@@ -86,11 +87,33 @@ class CubbyServerUpdate(CoordinatorEntity[CubbyCoordinator], UpdateEntity):
         return bool(self._server.get("updates"))
 
     @property
+    def _notes(self) -> list[str]:
+        return [str(n.get("text")) for n in self._server.get("notes") or [] if isinstance(n, dict) and n.get("text")]
+
+    @property
     def release_summary(self) -> str | None:
         parts = self._server.get("updates") or []
         if self._server.get("error"):
             return str(self._server["error"])
-        return f"New images for: {', '.join(parts)}." if parts else None
+        if not parts:
+            return None
+        notes = self._notes
+        if not notes:
+            return f"New images for: {', '.join(parts)}."
+        # Home Assistant shows up to 255 characters here; the full list is in the release notes.
+        summary = ""
+        for note in notes:
+            line = f"- {note}\n"
+            if len(summary) + len(line) > 250:
+                break
+            summary += line
+        return summary.rstrip() or notes[0][:250]
+
+    async def async_release_notes(self) -> str | None:
+        notes = self._notes
+        if not notes:
+            return self.release_summary
+        return "\n".join(f"- {n}" for n in notes)
 
     @property
     def in_progress(self) -> bool:
