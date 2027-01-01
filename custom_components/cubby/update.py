@@ -14,6 +14,7 @@ from .coordinator import CubbyConfigEntry, CubbyCoordinator
 from .entity import server_device
 
 PARALLEL_UPDATES = 1
+RELEASES = "https://github.com/sambarlick/cubby-server/releases"
 # How long to show "installing" while Cubby restarts on its new images.
 INSTALL_WAIT = 15 * 60
 
@@ -32,7 +33,6 @@ class CubbyServerUpdate(CoordinatorEntity[CubbyCoordinator], UpdateEntity):
     _attr_has_entity_name = True
     _attr_translation_key = "server"
     _attr_device_class = UpdateDeviceClass.FIRMWARE
-    _attr_release_url = "https://github.com/sambarlick/cubby-server/commits/main"
 
     def __init__(self, coordinator: CubbyCoordinator) -> None:
         super().__init__(coordinator)
@@ -63,8 +63,24 @@ class CubbyServerUpdate(CoordinatorEntity[CubbyCoordinator], UpdateEntity):
 
     @property
     def latest_version(self) -> str | None:
-        # Cubby knows a newer image is waiting, not its version, so it's named plainly.
-        return "New version" if self._server.get("updates") else self.installed_version
+        # Cubby reads the version number of its newest images. Older servers (and a rebuild with the
+        # same number) only know that newer images are waiting, so those are named plainly.
+        if not self._server.get("updates"):
+            return self.installed_version
+        return self._server.get("latest") or "New version"
+
+    @property
+    def release_url(self) -> str | None:
+        latest = self._server.get("latest")
+        return f"{RELEASES}/tag/v{latest}" if latest else RELEASES
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        # Cubby's own games install by themselves, so they have a version but no Install.
+        games = self._server.get("games")
+        if not isinstance(games, dict):
+            return None
+        return {"games_version": games.get("version"), "games_error": games.get("error")}
 
     def version_is_newer(self, latest_version: str, installed_version: str) -> bool:
         return bool(self._server.get("updates"))

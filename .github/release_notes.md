@@ -1,5 +1,7 @@
-Get a show with Scryer from the notification.
+Cubby server update shows its version number.
 
-## Added
+## Changed
 
-- When a child asks for a new favourite that isn't in Emby and the Cubby server has Scryer set up, the notification shows Scryer's match and has Get it, which adds the favourite and sends the show to Scryer
+- The Cubby server update shows real version numbers, such as 1.0.4 to 1.0.5, instead of "New version", when the server reports them
+- Release notes opens the server's release for that version
+- The update entity has the version of Cubby's own games, which install by themselves, as the games_version attribute
