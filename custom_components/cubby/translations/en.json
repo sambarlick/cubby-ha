@@ -151,7 +151,7 @@
     },
     "time": {
       "start": {
-        "name": "Time: start"
+        "name": "Time: begin"
       },
       "end": {
         "name": "Time: end"
